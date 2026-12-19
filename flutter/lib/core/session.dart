@@ -6,11 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/api.dart';
 
-/// The Android emulator reaches the development machine through 10.0.2.2.
-/// A release without SERVER_URL asks for a dashboard address at login.
+/// A saved school takes precedence over the build's dashboard address.
 const defaultServerUrl = String.fromEnvironment(
   'SERVER_URL',
-  defaultValue: kDebugMode ? 'http://10.0.2.2:3000' : '',
+  defaultValue: 'https://teacher-sathi.vercel.app',
 );
 
 String? dashboardUrl(String input) {

@@ -88,6 +88,18 @@ void main() {
     await db.applySnapshot(snapshot, await db.pendingChanges());
   });
   tearDown(() => db.close());
+  test('the hosted default never inherits a local session or its marks', () async {
+    await prefs.remove('serverUrl');
+    await prefs.setString('dataServer', 'http://127.0.0.1:3000');
+    FlutterSecureStorage.setMockInitialValues({'token': 'local-only'});
+    final session = await Session.load(prefs);
+    addTearDown(session.dispose);
+    expect(session.serverUrl, 'https://teacher-sathi.vercel.app');
+    expect(session.loggedIn, isFalse);
+    expect(session.changesOwner(session.email), isTrue);
+    expect(session.dataServer, 'http://127.0.0.1:3000');
+  });
+
   test('a 401 expires the session and keeps offline marks for the same teacher', () async {
     final session = SchoolSession(prefs);
     await db.setMark(examId: 1, studentId: 1, obtained: 14.5);

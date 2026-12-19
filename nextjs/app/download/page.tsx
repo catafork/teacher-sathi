@@ -27,13 +27,14 @@ export default function DownloadPage() {
       </header>
 
       <div className="get-card">
-        <a className="button primary big" href="/download/teacher-sathi.txt" download>
+        <a className="button primary big" href="/download/teacher-sathi.apk" download>
           Download for Android
         </a>
-        <p className="muted small">Android build coming soon · Free</p>
+        <p className="muted small">64-bit Android 7 or newer · Free</p>
       </div>
 
       <h2>Install it</h2>
+      <p>Updating the app? Sync your marks before installing. If you have a saved school address, check it under <b>School server</b> when you log in.</p>
       <ol className="install-steps">
         <li>
           Tap <b>Download for Android</b> on your phone and wait for the download to finish.
@@ -42,10 +43,7 @@ export default function DownloadPage() {
           Open the downloaded file. If Android says your browser may not install apps, tap <b>Settings</b>, turn on{" "}
           <b>Allow from this source</b>, and go back.
         </li>
-        <li>
-          Tap <b>Install</b>. If Play Protect warns about an unknown app, tap <b>More details</b>, then{" "}
-          <b>Install anyway</b>.
-        </li>
+        <li>Tap <b>Install</b> or <b>Update</b>.</li>
         <li>Open Teacher Sathi and log in with the email address your invitation was sent to.</li>
         <li>We email you a 6-digit code. Type it in, and your classes appear.</li>
       </ol>

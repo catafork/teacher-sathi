@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.teacher_sathi"
+    namespace = "com.teachersathi.teacher_sathi"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,8 +21,21 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.teacher_sathi"
+        // Keep the package ID of the APK distributed by the dashboard.
+        applicationId = "com.teachersathi.teacher_sathi"
+        // Some plugins ship extra ABIs. Only advertise architectures with a
+        // Flutter engine and a compiled app in this APK.
+        providers.gradleProperty("target-platform").orNull?.let { targets ->
+            val platforms = targets.split(',')
+            ndk.abiFilters.retainAll(platforms.mapNotNull {
+                when (it) {
+                    "android-arm" -> "armeabi-v7a"
+                    "android-arm64" -> "arm64-v8a"
+                    "android-x64" -> "x86_64"
+                    else -> null
+                }
+            }.toSet())
+        }
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -37,6 +50,7 @@ android {
 
     buildTypes {
         release {
+            proguardFiles("proguard-rules.pro")
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")

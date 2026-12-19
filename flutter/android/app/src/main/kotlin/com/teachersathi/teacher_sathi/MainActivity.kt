@@ -1,4 +1,4 @@
-package com.example.teacher_sathi
+package com.teachersathi.teacher_sathi
 
 import io.flutter.embedding.android.FlutterActivity
 

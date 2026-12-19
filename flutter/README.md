@@ -74,13 +74,15 @@ flutter run
 
 ### 3. Connect to the Server
 
-Select **School server** on the login screen and enter the appropriate address.
+New installs connect to [the hosted dashboard](https://teacher-sathi.vercel.app) by default.
+To use a local backend or a different school, select **School server** on the
+login screen. An address saved on the phone takes precedence over the build default.
 
 | Environment | Server URL |
 |---|---|
 | Android emulator | `http://10.0.2.2:3000` |
 | Physical Android device over USB | `http://127.0.0.1:3000` |
-| Production server | `https://school.example.com` |
+| Hosted dashboard (default) | `https://teacher-sathi.vercel.app` |
 
 For USB-connected devices, enable port forwarding.
 
@@ -91,7 +93,7 @@ adb reverse tcp:3000 tcp:3000
 Alternatively, specify the server URL at build time.
 
 ```sh
-flutter run --dart-define=SERVER_URL=https://school.example.com
+flutter run --dart-define=SERVER_URL=http://10.0.2.2:3000
 ```
 
 The application automatically appends `/api/app` to the server URL.
@@ -147,17 +149,27 @@ npm test
 
 Camera capture, native OCR and digit recognition require additional testing on a physical Android device.
 
-## Build APK
+## Build an Android APK
+
+For local development, run the debug build.
 
 ```sh
 flutter build apk --debug
 ```
 
-The generated APK is available at:
+The debug APK is saved under `build/app/outputs/flutter-apk/app-debug.apk`.
 
-```text
-build/app/outputs/flutter-apk/app-debug.apk
+For the [dashboard download](https://teacher-sathi.vercel.app/download), bump
+the build number in `pubspec.yaml` and use the same signing key as the installed
+app. The current test releases use the original builder's Android debug key.
+
+```sh
+flutter build apk --release --target-platform android-arm64,android-x64
+cp build/app/outputs/flutter-apk/app-release.apk ../nextjs/public/download/teacher-sathi.apk
 ```
+
+The APK is excluded from Git. Include it when deploying the `nextjs` directory
+with the Vercel CLI. Sync pending marks before switching school servers.
 
 ## Related Resources
 
