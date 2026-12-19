@@ -18,6 +18,10 @@ import 'features/classes/home_screen.dart';
 import 'features/classes/class_screen.dart';
 import 'features/classes/exam_screen.dart';
 import 'features/register/register_screen.dart';
+import 'features/template/template_screen.dart';
+import 'features/scan/scan_screen.dart';
+import 'features/review/review_screen.dart';
+import 'features/export/export_screen.dart';
 
 Future<AppDatabase> previewDatabase() async {
   final db = AppDatabase(NativeDatabase.memory());
@@ -67,32 +71,11 @@ Future<void> main() async {
       GoRoute(path: '/exam/:id', builder: (_, s) => ExamScreen(id(s))),
       GoRoute(
         path: '/class/:id/template',
-        builder: (_, _) => Scaffold(
-          appBar: AppBar(),
-          body: const Center(child: Text('Template opens in step 8')),
-        ),
+        builder: (_, s) => TemplateScreen(id(s)),
       ),
-      GoRoute(
-        path: '/exam/:id/scan',
-        builder: (_, _) => Scaffold(
-          appBar: AppBar(),
-          body: const Center(child: Text('Scan opens in step 9')),
-        ),
-      ),
-      GoRoute(
-        path: '/exam/:id/review',
-        builder: (_, _) => Scaffold(
-          appBar: AppBar(),
-          body: const Center(child: Text('Review opens in step 10')),
-        ),
-      ),
-      GoRoute(
-        path: '/exam/:id/export',
-        builder: (_, _) => Scaffold(
-          appBar: AppBar(),
-          body: const Center(child: Text('Export opens in step 11')),
-        ),
-      ),
+      GoRoute(path: '/exam/:id/scan', builder: (_, s) => ScanScreen(id(s))),
+      GoRoute(path: '/exam/:id/review', builder: (_, s) => ReviewScreen(id(s))),
+      GoRoute(path: '/exam/:id/export', builder: (_, s) => ExportScreen(id(s))),
     ],
   );
   runApp(

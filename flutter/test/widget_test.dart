@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:teacher_sathi/core/theme.dart';
@@ -13,6 +15,10 @@ import 'package:flutter/services.dart';
 import 'package:teacher_sathi/services/sheet_reader.dart';
 import 'package:teacher_sathi/services/cloud_reader.dart';
 import 'package:teacher_sathi/features/classes/home_screen.dart';
+import 'package:teacher_sathi/features/template/box_editor.dart';
+import 'package:teacher_sathi/features/template/box_checks.dart';
+import 'package:teacher_sathi/features/scan/scan_controller.dart';
+import 'package:teacher_sathi/services/export_service.dart';
 
 void main() {
   testWidgets('The introduction starts on the first page', (tester) async {
@@ -111,5 +117,44 @@ void main() {
     final progress = (await db.watchExams(1).first).single;
     expect(progress.students, 2);
     expect(progress.done, 0);
+  });
+
+  test('Moving a template box keeps it on the cover', () {
+    final moved = BoxGrab(0)
+        .drag(startBoxes[BoxKind.marks]!, const Offset(-1, -1));
+    expect(moved.topLeft, Offset.zero);
+    expect(checkRoll({}, moved, []).verdict, Verdict.bad);
+  });
+
+  test('Scan feedback speaks the roll, name, marks and total', () {
+    const result = ScanOutcome(
+      ScanKind.ok,
+      student: StudentRef(101, 12, 'Mira Rai'),
+      marks: 17,
+      fullMarks: 20,
+    );
+    expect(result.speech, 'Roll 12, Mira Rai, 17 out of 20');
+  });
+
+  test('An absence is distinct from a missing mark', () async {
+    final db = await previewDatabase();
+    addTearDown(db.close);
+    final id = (await db.watchExams(1).first).single.exam.id;
+    await db.setMark(examId: id, studentId: 101);
+    final rows = await db.watchReview(id).first;
+    expect(rows.first.entry?.status, MarkStatus.absent);
+    expect(rows.last.missing, isTrue);
+  });
+
+  test('CSV writes AB and leaves missing marks empty', () async {
+    final db = await previewDatabase();
+    addTearDown(db.close);
+    final exam = (await db.watchExams(1).first).single.exam;
+    await db.setMark(examId: exam.id, studentId: 101);
+    final rows = await db.watchReview(exam.id).first;
+    final csv = utf8.decode(buildCsv(rows));
+    expect(csv, contains('12,Mira Rai,AB,012'));
+    expect(csv, contains('13,Arun Das,,013'));
+    expect(buildExcel((await db.getClass(1))!, exam, rows), isNotEmpty);
   });
 }
