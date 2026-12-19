@@ -57,7 +57,7 @@ export function LoginForm({ dev }: { dev: boolean }) {
 
   return (
     <form className="card form" onSubmit={logIn}>
-      <h2>Check your email</h2>
+      <h2>Check your email address.</h2>
       <p>
         If <b>{email.trim()}</b> is registered, a 6-digit code is on its way. It works for 10 minutes.
       </p>
