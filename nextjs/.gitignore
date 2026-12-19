@@ -46,3 +46,5 @@ next-env.d.ts
 
 # The phone app, copied here before deploying so /download can serve it (too big for git).
 /public/download/*.apk
+
+.vercel
