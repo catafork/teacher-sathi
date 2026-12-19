@@ -17,3 +17,4 @@ Starter machine learning project (Iris classification) using `scikit-learn`.
 1. Install dependencies:
    ```powershell
    python -m pip install -r requirements.txt
+   ```
