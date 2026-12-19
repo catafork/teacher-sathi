@@ -1,0 +1,239 @@
+{
+  "per_field": {
+    "name": {
+      "ok": 3,
+      "total": 6,
+      "acc": 0.5
+    },
+    "class": {
+      "ok": 6,
+      "total": 6,
+      "acc": 1.0
+    },
+    "roll": {
+      "ok": 6,
+      "total": 6,
+      "acc": 1.0
+    },
+    "subject": {
+      "ok": 6,
+      "total": 6,
+      "acc": 1.0
+    },
+    "date": {
+      "ok": 5,
+      "total": 6,
+      "acc": 0.833
+    },
+    "marks": {
+      "ok": 6,
+      "total": 6,
+      "acc": 1.0
+    }
+  },
+  "overall": {
+    "ok": 32,
+    "total": 36,
+    "acc": 0.889
+  },
+  "rows": [
+    {
+      "image": "IMG_1180",
+      "name": {
+        "gt": "Ranjit Khatri",
+        "pred": "Ranjit Khatri",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 22,
+        "pred": "22",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 96,
+        "pred": "96",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1181",
+      "name": {
+        "gt": "Papu Mahato",
+        "pred": "Papu Mahato",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 23,
+        "pred": "23",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 67,
+        "pred": "67",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1182",
+      "name": {
+        "gt": "Ritik Kr. Yadan",
+        "pred": "Ritik Kr. Yadav",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 24,
+        "pred": "24",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "10.8.23",
+        "ok": false
+      },
+      "marks": {
+        "gt": 79,
+        "pred": "79",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1183",
+      "name": {
+        "gt": "Smriti Kusuwar",
+        "pred": "Smriti Kuswkar",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 25,
+        "pred": "25",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 66,
+        "pred": "66",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1184",
+      "name": {
+        "gt": "Shristi Panero",
+        "pred": "Christi Panero",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 26,
+        "pred": "26",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 83,
+        "pred": "83",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1185",
+      "name": {
+        "gt": "Urmila Kri. Devkota",
+        "pred": "Urmila Kri. Devkota",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 27,
+        "pred": "27",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 87,
+        "pred": "87",
+        "ok": true
+      }
+    }
+  ]
+}

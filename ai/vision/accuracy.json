@@ -1,0 +1,932 @@
+{
+  "per_field": {
+    "name": {
+      "ok": 22,
+      "total": 27,
+      "acc": 0.815
+    },
+    "class": {
+      "ok": 27,
+      "total": 27,
+      "acc": 1.0
+    },
+    "roll": {
+      "ok": 25,
+      "total": 27,
+      "acc": 0.926
+    },
+    "subject": {
+      "ok": 27,
+      "total": 27,
+      "acc": 1.0
+    },
+    "date": {
+      "ok": 24,
+      "total": 27,
+      "acc": 0.889
+    },
+    "marks": {
+      "ok": 27,
+      "total": 27,
+      "acc": 1.0
+    }
+  },
+  "overall": {
+    "ok": 152,
+    "total": 162,
+    "acc": 0.938
+  },
+  "rows": [
+    {
+      "image": "IMG_1158-1",
+      "name": {
+        "gt": "Nira Kri. Yadav",
+        "pred": "Nira Kri. Yadav",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 1,
+        "pred": "1",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2023-09-04",
+        "ok": false
+      },
+      "marks": {
+        "gt": 80,
+        "pred": "80",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1159-1",
+      "name": {
+        "gt": "Aluno Blon",
+        "pred": "Aluno Blon",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 2,
+        "pred": "2",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 82,
+        "pred": "82",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1161-1",
+      "name": {
+        "gt": "Dipen Pache Magar",
+        "pred": "Dipen Pache Magar",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 3,
+        "pred": "3",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 79,
+        "pred": "79",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1162-1",
+      "name": {
+        "gt": "Sumit Pache Magar",
+        "pred": "Sumit Pache Maggar",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 4,
+        "pred": "4",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 75,
+        "pred": "75",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1163-1",
+      "name": {
+        "gt": "Dhanraj Magar",
+        "pred": "Dhanraj Magar",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 5,
+        "pred": "5",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 79,
+        "pred": "79",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1164",
+      "name": {
+        "gt": "Siddant Gadaili",
+        "pred": "Siddant Gadaili",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 6,
+        "pred": "6",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 76,
+        "pred": "76",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1165-1",
+      "name": {
+        "gt": "Govin Mahato",
+        "pred": "Govin Mahato",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 7,
+        "pred": "7",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "SOCIAL STUDIES",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 75,
+        "pred": "75",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1166",
+      "name": {
+        "gt": "Arun Shah",
+        "pred": "Arun Shah",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 70,
+        "pred": "70",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1167",
+      "name": {
+        "gt": "Bimlesh Mahar",
+        "pred": "Bimlesh Mahara",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 9,
+        "pred": "9",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 55,
+        "pred": "55",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1168",
+      "name": {
+        "gt": "Priyanka Kri Mahat",
+        "pred": "Priyanka Kri Mahat",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 10,
+        "pred": "18",
+        "ok": false
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 39,
+        "pred": "39",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1169",
+      "name": {
+        "gt": "Nitu Ghising",
+        "pred": "Nitu Ghising",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 11,
+        "pred": "11",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 47,
+        "pred": "47",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1170",
+      "name": {
+        "gt": "Rohit Kr Mahato",
+        "pred": "Rohit K R Mahato",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 12,
+        "pred": "2",
+        "ok": false
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 49,
+        "pred": "49",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1171",
+      "name": {
+        "gt": "Arun Ram",
+        "pred": "Arun Ram",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 13,
+        "pred": "13",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 79,
+        "pred": "79",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1172",
+      "name": {
+        "gt": "Riya Dhungana",
+        "pred": "Riya Dhungana",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 14,
+        "pred": "14",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 35,
+        "pred": "35",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1173",
+      "name": {
+        "gt": "Salina Kri. Magar",
+        "pred": "Salina Kri. Magar",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 15,
+        "pred": "15",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 84,
+        "pred": "84",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1174",
+      "name": {
+        "gt": "Nishu Burja",
+        "pred": "Nishu Burja",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 16,
+        "pred": "16",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 59,
+        "pred": "59",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1175",
+      "name": {
+        "gt": "Bibek Kr. Pandit",
+        "pred": "Bibek Kr. Pandit",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 17,
+        "pred": "17",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 55,
+        "pred": "55",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1176",
+      "name": {
+        "gt": "Himesh Kr. Mahato",
+        "pred": "Himesh KR. Mahato",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 18,
+        "pred": "18",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "SOCIAL STUDIES",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2023-09-04",
+        "ok": false
+      },
+      "marks": {
+        "gt": 95,
+        "pred": "95",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1177",
+      "name": {
+        "gt": "Renu Yadav",
+        "pred": "Renu Yadav",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 19,
+        "pred": "19",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 85,
+        "pred": "85",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1178",
+      "name": {
+        "gt": "Ranjit Rana Magar",
+        "pred": "Ranjit Rana Magar",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 20,
+        "pred": "20",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 97,
+        "pred": "97",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1179",
+      "name": {
+        "gt": "Puj Kri Yadan",
+        "pred": "Puj Kri Yadan",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 21,
+        "pred": "21",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 59,
+        "pred": "59",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1180",
+      "name": {
+        "gt": "Ranjit Khatri",
+        "pred": "Ranjit Khatri",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 22,
+        "pred": "22",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 96,
+        "pred": "96",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1181",
+      "name": {
+        "gt": "Papu Mahato",
+        "pred": "Papu Mahato",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 23,
+        "pred": "23",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 67,
+        "pred": "67",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1182",
+      "name": {
+        "gt": "Ritik Kr. Yadan",
+        "pred": "Ritik Kr. Yadav",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 24,
+        "pred": "24",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2023-09-11",
+        "ok": false
+      },
+      "marks": {
+        "gt": 79,
+        "pred": "79",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1183",
+      "name": {
+        "gt": "Smriti Kusuwar",
+        "pred": "Smriti Kuswkar",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 25,
+        "pred": "25",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 66,
+        "pred": "66",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1184",
+      "name": {
+        "gt": "Shristi Panero",
+        "pred": "Christi Panero",
+        "ok": false
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 26,
+        "pred": "26",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 83,
+        "pred": "83",
+        "ok": true
+      }
+    },
+    {
+      "image": "IMG_1185",
+      "name": {
+        "gt": "Urmila Kri. Devkota",
+        "pred": "Urmila Kri. Devkota",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 27,
+        "pred": "27",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "SOCIAL STUDIES",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2083-09-04",
+        "ok": true
+      },
+      "marks": {
+        "gt": 87,
+        "pred": "87",
+        "ok": true
+      }
+    }
+  ]
+}
