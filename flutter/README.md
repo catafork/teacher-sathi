@@ -1,10 +1,43 @@
-# Teacher Sathi for Android
+# Teacher Sathi – Android App
 
-The Flutter app connects to the [Next.js dashboard](../nextjs) through its [mobile routes](../nextjs/app/api/app). A teacher signs in with an emailed code, downloads assigned classes, scans answer sheets, reviews uncertain results, and exports Excel or CSV.
+Teacher Sathi is a Flutter-based Android application that helps teachers scan checked answer sheets, automatically recognize handwritten marks, manage student results and synchronize data with the school dashboard.
 
-## Start the local dashboard
+## Features
 
-Run these commands from the Flutter directory. The first setup uses Node.js, npm and the dashboard's [environment example](../nextjs/.env.example).
+- Email-based authentication with six-digit verification codes
+- Class, student and exam management
+- AI-powered answer sheet scanning
+- Handwritten digit recognition and OCR
+- Offline data storage and automatic synchronization
+- Marks review, correction and duplicate detection
+- Voice feedback and audio notifications
+- Excel and CSV export
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Flutter & Dart | Mobile application |
+| Riverpod | State management |
+| GoRouter | Navigation |
+| OpenCV | Image processing |
+| TensorFlow Lite | Handwritten digit recognition |
+| Google ML Kit | Text recognition |
+| Drift & SQLite | Local database |
+| Next.js | Dashboard and backend |
+
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Android SDK
+- Node.js and npm
+- Android emulator or physical device
+
+### 1. Set Up the Dashboard
+
+Run the following commands from the Flutter directory.
 
 ```sh
 cd ../nextjs
@@ -13,46 +46,125 @@ cp -n .env.example .env.local
 openssl rand -hex 32
 ```
 
-Set `BETTER_AUTH_SECRET` in `.env.local` to the generated value. Add your dashboard admin email to `ADMIN_EMAILS`. Leave `DATABASE_URL` and `RESEND_API_KEY` empty to use local PGlite storage and print test emails in the Next.js terminal. Use synthetic student data for local testing.
+Configure `.env.local` using the [environment example](../nextjs/.env.example).
+
+| Variable | Configuration |
+|---|---|
+| `BETTER_AUTH_SECRET` | Generated secret key |
+| `ADMIN_EMAILS` | Administrator email address |
+| `DATABASE_URL` | Leave empty for local PGlite storage |
+| `RESEND_API_KEY` | Leave empty to display test emails in the terminal |
+
+Start the development server.
 
 ```sh
 npm run dev
 ```
 
-Open [the dashboard](http://localhost:3000) and sign in as an admin. Create a class, add students with distinct roll numbers, and assign a teacher to the class and subject. An admin can also use the mobile app after receiving a teaching assignment.
+Open [localhost:3000](http://localhost:3000), sign in as an administrator, create classes, add students and assign teachers.
 
-## Connect the app
+### 2. Run the Flutter App
 
-In another terminal, from the Flutter directory, run these commands with an Android emulator running.
+Open another terminal inside the Flutter directory.
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-| Target | School server |
-| --- | --- |
-| Android emulator, debug | Defaults to `http://10.0.2.2:3000` on the development computer. |
-| Android phone over USB, debug | Run `adb reverse tcp:3000 tcp:3000` and enter `http://127.0.0.1:3000` on the login screen. |
-| Hosted dashboard | Use the HTTPS origin, for example `https://school.example.com`. |
+### 3. Connect to the Server
 
-Tap **School server** on the login screen to change the address. The app adds `/api/app` automatically. Set a build default with `flutter run --dart-define=SERVER_URL=https://school.example.com`. A saved address takes precedence. HTTP is available in debug builds only. A release with no default asks for an HTTPS address at login.
+Select **School server** on the login screen and enter the appropriate address.
 
-Use the assigned teacher's email and enter the six-digit code. If local email delivery is disabled, the code appears in the dashboard terminal. After login, the phone syncs classes, exams, marks and answer sheet templates. When changing schools or accounts, finish Review and sync first. Confirming a switch removes the previous account's data from the phone after successful login.
+| Environment | Server URL |
+|---|---|
+| Android emulator | `http://10.0.2.2:3000` |
+| Physical Android device over USB | `http://127.0.0.1:3000` |
+| Production server | `https://school.example.com` |
 
-## Scan and sync
+For USB-connected devices, enable port forwarding.
 
-Set up a reference sheet for each class to support on-device reading. Server reading uses the dashboard's configured Gemini or Claude provider. The phone can fall back to its local digit model and OCR when server reading is unavailable. Use **Review** to match unknown students and correct flagged marks. Marks can be whole or half points up to the exam total.
+```sh
+adb reverse tcp:3000 tcp:3000
+```
 
-On refresh the client uses `GET /api/app/sync` when there are no changes. Uploads use `POST /api/app/sync` with at most 5,000 entries per list. The phone retries pending work on resume, on manual refresh and periodically while open.
+Alternatively, specify the server URL at build time.
 
-## Verify
+```sh
+flutter run --dart-define=SERVER_URL=https://school.example.com
+```
+
+The application automatically appends `/api/app` to the server URL.
+
+## Application Workflow
+
+1. Sign in using the registered teacher email.
+2. Enter the six-digit verification code.
+3. Synchronize assigned classes and students.
+4. Configure an answer sheet template for offline scanning.
+5. Create an exam and specify full marks.
+6. Scan answer sheets using the camera or gallery.
+7. Review uncertain results and correct flagged marks.
+8. Synchronize results or export them as Excel or CSV.
+
+## Offline Support
+
+Teacher Sathi supports on-device digit recognition and OCR using a configured reference sheet. When internet connectivity is unavailable, scanned results are stored locally and synchronized when the connection returns.
+
+Server-based recognition supports the dashboard's configured Gemini or Claude provider.
+
+## Project Structure
+
+```text
+flutter/
+├── android/           # Android configuration
+├── assets/
+│   ├── models/        # Machine learning models
+│   └── sounds/        # Audio feedback
+├── lib/
+│   ├── core/          # Theme, settings and shared components
+│   ├── data/          # Database and synchronization
+│   ├── features/      # Application screens and controllers
+│   ├── services/      # OCR, scanning, API and export services
+│   └── main.dart      # Application entry point
+├── test/              # Application tests
+└── pubspec.yaml       # Dependencies and configuration
+```
+
+## Testing
 
 ```sh
 flutter analyze
 sh tool/test.sh
-flutter build apk --debug
-(cd ../nextjs && npm test)
 ```
 
-The host test script uses the dependencies cached by `flutter pub get`. It copies the app into a temporary directory and skips native OpenCV compilation there. Camera capture, native OCR and digit inference require separate device testing. The debug APK is written to `build/app/outputs/flutter-apk/app-debug.apk`.
+Run backend tests separately.
+
+```sh
+cd ../nextjs
+npm test
+```
+
+Camera capture, native OCR and digit recognition require additional testing on a physical Android device.
+
+## Build APK
+
+```sh
+flutter build apk --debug
+```
+
+The generated APK is available at:
+
+```text
+build/app/outputs/flutter-apk/app-debug.apk
+```
+
+## Related Resources
+
+- [Next.js Dashboard](../nextjs)
+- [Mobile API Routes](../nextjs/app/api/app)
+- [Environment Configuration](../nextjs/.env.example)
+
+---
+
+**Teacher Sathi** — Simplifying answer sheet evaluation and marks management for teachers.
