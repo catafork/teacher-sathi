@@ -1,8 +1,8 @@
 /**
  * Accuracy test for the sheet reader on real photos.
  *
- *   node scripts/read-eval.ts <folder> [--votes 2] [--provider gemini|claude] [--model id] [--key KEY]
- *   node scripts/read-eval.ts --image photo.jpg --full 20 --roll 15 --marks 15 [--students students.json] [--votes 1] [--provider gemini|claude] [--model id] [--key KEY]
+ *   node scripts/read-eval.ts <folder> [--votes 2] [--provider gemini|claude|local] [--model id] [--key KEY]
+ *   node scripts/read-eval.ts --image photo.jpg --full 20 --roll 15 --marks 15 [--students students.json] [--votes 1] [--provider gemini|claude|local] [--model id] [--key KEY]
  *
  * Folder mode: the folder holds the photos (.jpg), students.json (the class list:
  * [{ "roll": "PUR080BEL015", "rollNo": 15, "name": "Dipak Kumar Pasman" }, ...])
@@ -13,6 +13,8 @@
  * exam's full marks.
  * Credentials: GEMINI_API_KEY or ANTHROPIC_API_KEY in the environment, or --key KEY
  * (a key starting with sk-ant- is taken as Claude's, any other as Gemini's; --provider overrides).
+ * The local model: run ai/serve.py and pass --provider local; READER_URL sets its address
+ * (default http://localhost:8000).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +38,7 @@ if (key) {
 }
 
 const usage =
-  "Usage: node scripts/read-eval.ts <folder> | --image photo.jpg --full N [--roll N] [--marks N] [--students students.json] [--votes N] [--provider gemini|claude] [--model id] [--key KEY]";
+  "Usage: node scripts/read-eval.ts <folder> | --image photo.jpg --full N [--roll N] [--marks N] [--students students.json] [--votes N] [--provider gemini|claude|local] [--model id] [--key KEY]";
 
 const readJson = (file: string) => JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
 const loadStudents = (file: string): ClassStudent[] =>

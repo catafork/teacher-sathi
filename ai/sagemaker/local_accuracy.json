@@ -1,0 +1,75 @@
+{
+  "per_field": {
+    "name": {
+      "ok": 1,
+      "total": 1,
+      "acc": 1.0
+    },
+    "class": {
+      "ok": 1,
+      "total": 1,
+      "acc": 1.0
+    },
+    "roll": {
+      "ok": 1,
+      "total": 1,
+      "acc": 1.0
+    },
+    "subject": {
+      "ok": 1,
+      "total": 1,
+      "acc": 1.0
+    },
+    "date": {
+      "ok": 0,
+      "total": 1,
+      "acc": 0.0
+    },
+    "marks": {
+      "ok": 1,
+      "total": 1,
+      "acc": 1.0
+    }
+  },
+  "overall": {
+    "ok": 5,
+    "total": 6,
+    "acc": 0.833
+  },
+  "rows": [
+    {
+      "image": "IMG_1158-1",
+      "seconds": 13.9,
+      "name": {
+        "gt": "Nira Kri. Yadav",
+        "pred": "Nira Kri. Yadav",
+        "ok": true
+      },
+      "class": {
+        "gt": 8,
+        "pred": "8",
+        "ok": true
+      },
+      "roll": {
+        "gt": 1,
+        "pred": "1",
+        "ok": true
+      },
+      "subject": {
+        "gt": "Social Studies",
+        "pred": "Social Studies",
+        "ok": true
+      },
+      "date": {
+        "gt": "2083-09-04",
+        "pred": "2023-09-04",
+        "ok": false
+      },
+      "marks": {
+        "gt": 80,
+        "pred": "80",
+        "ok": true
+      }
+    }
+  ]
+}
