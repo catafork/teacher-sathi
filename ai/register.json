@@ -1,0 +1,140 @@
+{
+  "note": "sample register built from the 27 labelled sheets - replace with your real student register",
+  "students": [
+    {
+      "name": "Nira Kri. Yadav",
+      "roll": 1,
+      "class": 8
+    },
+    {
+      "name": "Aluno Blon",
+      "roll": 2,
+      "class": 8
+    },
+    {
+      "name": "Dipen Pache Magar",
+      "roll": 3,
+      "class": 8
+    },
+    {
+      "name": "Sumit Pache Magar",
+      "roll": 4,
+      "class": 8
+    },
+    {
+      "name": "Dhanraj Magar",
+      "roll": 5,
+      "class": 8
+    },
+    {
+      "name": "Siddant Gadaili",
+      "roll": 6,
+      "class": 8
+    },
+    {
+      "name": "Govin Mahato",
+      "roll": 7,
+      "class": 8
+    },
+    {
+      "name": "Arun Shah",
+      "roll": 8,
+      "class": 8
+    },
+    {
+      "name": "Bimlesh Mahar",
+      "roll": 9,
+      "class": 8
+    },
+    {
+      "name": "Priyanka Kri Mahat",
+      "roll": 10,
+      "class": 8
+    },
+    {
+      "name": "Nitu Ghising",
+      "roll": 11,
+      "class": 8
+    },
+    {
+      "name": "Rohit Kr Mahato",
+      "roll": 12,
+      "class": 8
+    },
+    {
+      "name": "Arun Ram",
+      "roll": 13,
+      "class": 8
+    },
+    {
+      "name": "Riya Dhungana",
+      "roll": 14,
+      "class": 8
+    },
+    {
+      "name": "Salina Kri. Magar",
+      "roll": 15,
+      "class": 8
+    },
+    {
+      "name": "Nishu Burja",
+      "roll": 16,
+      "class": 8
+    },
+    {
+      "name": "Bibek Kr. Pandit",
+      "roll": 17,
+      "class": 8
+    },
+    {
+      "name": "Himesh Kr. Mahato",
+      "roll": 18,
+      "class": 8
+    },
+    {
+      "name": "Renu Yadav",
+      "roll": 19,
+      "class": 8
+    },
+    {
+      "name": "Ranjit Rana Magar",
+      "roll": 20,
+      "class": 8
+    },
+    {
+      "name": "Puj Kri Yadan",
+      "roll": 21,
+      "class": 8
+    },
+    {
+      "name": "Ranjit Khatri",
+      "roll": 22,
+      "class": 8
+    },
+    {
+      "name": "Papu Mahato",
+      "roll": 23,
+      "class": 8
+    },
+    {
+      "name": "Ritik Kr. Yadan",
+      "roll": 24,
+      "class": 8
+    },
+    {
+      "name": "Smriti Kusuwar",
+      "roll": 25,
+      "class": 8
+    },
+    {
+      "name": "Shristi Panero",
+      "roll": 26,
+      "class": 8
+    },
+    {
+      "name": "Urmila Kri. Devkota",
+      "roll": 27,
+      "class": 8
+    }
+  ]
+}
