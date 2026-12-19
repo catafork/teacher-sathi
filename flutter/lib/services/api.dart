@@ -58,6 +58,13 @@ class Api {
       throw const OfflineException();
     }
     if (r.statusCode >= 200 && r.statusCode < 300) return r;
+    if (r.statusCode == 307 || r.statusCode == 308) {
+      throw ApiException(
+        r.statusCode,
+        'The school server redirected this request. Check the school server '
+        'address and use the final dashboard URL.',
+      );
+    }
     String message;
     try {
       message =

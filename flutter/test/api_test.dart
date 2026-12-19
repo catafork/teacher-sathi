@@ -8,6 +8,47 @@ import 'package:teacher_sathi/services/api.dart';
 
 void main() {
   const host = 'https://school.example';
+  test('only the hosted dashboard alias skips the 308 redirect', () {
+    const hosted = 'https://www.teachersathi.xyz';
+    expect(dashboardUrl('https://teachersathi.xyz/api/app/'), hosted);
+    expect(dashboardUrl('https://teachersathi.xyz:443'), hosted);
+    expect(dashboardUrl('http://teachersathi.xyz'), hosted);
+    expect(dashboardUrl(hosted), hosted);
+    for (final other in [
+      'https://teachersathi.xyz:8443',
+      'https://school.teachersathi.xyz',
+      'https://teachersathi.xyz.example',
+    ]) {
+      expect(dashboardUrl(other), other);
+    }
+  });
+
+  test('a custom school redirect never receives the login code', () async {
+    var requests = 0;
+    final api = Api(
+      host,
+      client: MockClient((req) async {
+        requests++;
+        expect(req.url.origin, host);
+        return http.Response(
+          'Redirecting...',
+          308,
+          headers: {'location': 'https://other.example/api/app/login'},
+        );
+      }),
+    );
+    addTearDown(api.close);
+    await expectLater(
+      api.login('teacher@example.invalid', '123456'),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.status, 'status', 308)
+            .having((e) => e.message, 'message', contains('dashboard URL')),
+      ),
+    );
+    expect(requests, 1);
+  });
+
   test('school addresses use the dashboard origin', () {
     expect(dashboardUrl(' $host/api/app/ '), host);
     expect(dashboardUrl('http://10.0.2.2:3000/'), 'http://10.0.2.2:3000');

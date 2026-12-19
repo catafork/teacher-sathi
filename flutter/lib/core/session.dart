@@ -6,13 +6,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/api.dart';
 
+const _hostedDashboard = 'https://www.teachersathi.xyz';
+
 /// A saved school takes precedence over the build's dashboard address.
 const defaultServerUrl = String.fromEnvironment(
   'SERVER_URL',
-  defaultValue: 'https://teachersathi.xyz',
+  defaultValue: _hostedDashboard,
 );
 
 String? dashboardUrl(String input) {
+  final origin = _dashboardOrigin(input);
+  // The apex returns 308 for POSTs. Use the known destination before sending
+  // an email, code or marks. Other schools keep their own origin.
+  if (origin == 'https://teachersathi.xyz' ||
+      origin == 'http://teachersathi.xyz' ||
+      origin == 'http://www.teachersathi.xyz') {
+    return _hostedDashboard;
+  }
+  return origin;
+}
+
+String? _dashboardOrigin(String input) {
   final uri = Uri.tryParse(input.trim());
   if (uri == null ||
       uri.host.isEmpty ||
@@ -49,7 +63,7 @@ class Session extends ChangeNotifier {
   bool changesOwner(String nextEmail) =>
       email.isNotEmpty &&
       (email.toLowerCase() != nextEmail.toLowerCase() ||
-          dataServer != serverUrl);
+          dashboardUrl(dataServer) != serverUrl);
   bool get loggedIn => token != null;
   bool get seenGuide => _prefs.getBool('seenGuide') ?? false;
 
@@ -66,8 +80,13 @@ class Session extends ChangeNotifier {
     // Never forward a token to a newly configured default after an upgrade.
     if (session.email.isNotEmpty && !prefs.containsKey('dataServer')) {
       final previous = prefs.getString('serverUrl') ?? 'http://localhost:3000';
-      await prefs.setString('dataServer', dashboardUrl(previous) ?? previous);
+      await prefs.setString(
+        'dataServer',
+        _dashboardOrigin(previous) ?? previous,
+      );
     }
+    // An alias keeps the same teacher's offline data, but a token must only
+    // ever go to the exact origin that issued it.
     if (session.serverUrl.isEmpty ||
         session.email.isEmpty ||
         session.dataServer != session.serverUrl) {

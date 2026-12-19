@@ -74,7 +74,9 @@ flutter run
 
 ### 3. Connect to the Server
 
-New installs connect to [the hosted dashboard](https://teachersathi.xyz) by default.
+New installs connect to [the hosted dashboard](https://www.teachersathi.xyz) by default.
+The app also maps a saved `https://teachersathi.xyz` address to the `www` domain
+so login and sync requests go directly to the API.
 To use a local backend or a different school, select **School server** on the
 login screen. An address saved on the phone takes precedence over the build default.
 
@@ -82,7 +84,7 @@ login screen. An address saved on the phone takes precedence over the build defa
 |---|---|
 | Android emulator | `http://10.0.2.2:3000` |
 | Physical Android device over USB | `http://127.0.0.1:3000` |
-| Hosted dashboard (default) | `https://teachersathi.xyz` |
+| Hosted dashboard (default) | `https://www.teachersathi.xyz` |
 
 For USB-connected devices, enable port forwarding.
 

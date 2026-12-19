@@ -94,10 +94,28 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({'token': 'local-only'});
     final session = await Session.load(prefs);
     addTearDown(session.dispose);
-    expect(session.serverUrl, 'https://teachersathi.xyz');
+    expect(session.serverUrl, 'https://www.teachersathi.xyz');
     expect(session.loggedIn, isFalse);
     expect(session.changesOwner(session.email), isTrue);
     expect(session.dataServer, 'http://127.0.0.1:3000');
+  });
+
+  test('the hosted alias preserves marks without forwarding a token', () async {
+    await prefs.setString('serverUrl', 'https://teachersathi.xyz/');
+    await prefs.setString('dataServer', 'https://teachersathi.xyz');
+    FlutterSecureStorage.setMockInitialValues({'token': 'apex-only'});
+    final session = await Session.load(prefs);
+    addTearDown(session.dispose);
+    expect(session.api().baseUrl, 'https://www.teachersathi.xyz');
+    expect(session.api().token, isNull);
+    expect(session.changesOwner(session.email), isFalse);
+    expect(session.changesOwner('other@example.invalid'), isTrue);
+    await session.loggedInAs(
+      (token: 'fresh', name: 'Teacher', email: session.email),
+      clearLocalData: () async => fail('Same school should retain local data'),
+    );
+    expect(session.dataServer, 'https://www.teachersathi.xyz');
+    expect(session.api().token, 'fresh');
   });
 
   test('a 401 expires the session and keeps offline marks for the same teacher', () async {
