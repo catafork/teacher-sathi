@@ -11,7 +11,12 @@ import 'cloud_reader.dart';
 enum SyncPhase { idle, syncing, offline, failed }
 
 class SyncState {
-  const SyncState({this.phase = SyncPhase.idle, this.lastSynced, this.message, this.refused = const []});
+  const SyncState({
+    this.phase = SyncPhase.idle,
+    this.lastSynced,
+    this.message,
+    this.refused = const [],
+  });
   final SyncPhase phase;
   final DateTime? lastSynced;
 
@@ -33,6 +38,10 @@ class SyncController extends Notifier<SyncState> {
 
   @override
   SyncState build() {
+    final token = ref.watch(sessionProvider.select((s) => s.token));
+    _running = null;
+    _again = false;
+    if (token == null) return const SyncState();
     final prefs = ref.read(prefsProvider);
     final last = prefs.getInt('lastSynced');
     _timer = Timer.periodic(const Duration(minutes: 2), (_) => sync());
@@ -46,8 +55,15 @@ class SyncController extends Notifier<SyncState> {
       _soon?.cancel();
       _pending?.cancel();
     });
-    Future.microtask(sync);
-    return SyncState(lastSynced: last == null ? null : DateTime.fromMillisecondsSinceEpoch(last));
+    final owner = ref;
+    Future.microtask(() {
+      if (owner.mounted) sync();
+    });
+    return SyncState(
+      lastSynced: last == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(last),
+    );
   }
 
   /// Safe to call at any time; overlapping calls run one after the other.
@@ -57,9 +73,14 @@ class SyncController extends Notifier<SyncState> {
       _again = true;
       return _running;
     }
-    state = SyncState(phase: SyncPhase.syncing, lastSynced: state.lastSynced, refused: state.refused);
-    _running = _run();
-    await _running;
+    state = SyncState(
+      phase: SyncPhase.syncing,
+      lastSynced: state.lastSynced,
+      refused: state.refused,
+    );
+    final run = _running = _run();
+    await run;
+    if (!identical(_running, run) || !ref.mounted) return;
     _running = null;
     if (_again) {
       _again = false;
@@ -68,15 +89,23 @@ class SyncController extends Notifier<SyncState> {
   }
 
   Future<void> _run() async {
+    final owner = ref;
     final session = ref.read(sessionProvider);
+    final token = session.token;
+    bool active() => owner.mounted && session.token == token;
     final db = ref.read(dbProvider);
     final api = session.api();
     final refused = <String>[];
     try {
       for (final t in await db.dirtyTemplates()) {
+        if (!active()) return;
         try {
-          final r = await api.putTemplate(
-              t.classId, t.reference, {'marksBox': t.marksBox, 'rollBox': t.rollBox, 'nameBox': t.nameBox});
+          final r = await api.putTemplate(t.classId, t.reference, {
+            'marksBox': t.marksBox,
+            'rollBox': t.rollBox,
+            'nameBox': t.nameBox,
+          });
+          if (!active()) return;
           await db.templateUploaded(t, r.updatedAt, r.by);
         } on ApiException catch (e) {
           if (e.loggedOut) rethrow;
@@ -84,30 +113,79 @@ class SyncController extends Notifier<SyncState> {
         }
       }
       // Sheets scanned offline are read first, so their marks go up read.
-      await ref.read(cloudReaderProvider).readWaiting();
+      if (!active()) return;
+      await ref.read(cloudReaderProvider).readWaiting(active);
+      if (!active()) return;
       final sent = await db.pendingChanges();
+      if (!active()) return;
       final snap = await api.sync(sent.body);
+      if (!active()) return;
+      final teacher = snap['teacher'] as Map?;
+      if (teacher != null &&
+          teacher['email'].toString().toLowerCase() !=
+              session.email.toLowerCase()) {
+        throw const ApiException(
+          401,
+          'School account changed. Please log in again.',
+        );
+      }
       final r = await db.applySnapshot(snap, sent);
       refused.addAll(r.refused);
       for (final classId in r.fetchTemplates) {
-        final c = (snap['classes'] as List).cast<Map<String, dynamic>>().firstWhere((c) => c['id'] == classId);
-        await db.storeServerTemplate(classId, await api.templatePhoto(classId), c['template'] as Map<String, dynamic>);
+        if (!active()) return;
+        final c = (snap['classes'] as List)
+            .cast<Map<String, dynamic>>()
+            .firstWhere((c) => c['id'] == classId);
+        final photo = await api.templatePhoto(classId);
+        if (!active()) return;
+        await db.storeServerTemplate(
+          classId,
+          photo,
+          c['template'] as Map<String, dynamic>,
+        );
       }
+      if (!active()) return;
       final now = DateTime.now();
-      await ref.read(prefsProvider).setInt('lastSynced', now.millisecondsSinceEpoch);
+      await ref
+          .read(prefsProvider)
+          .setInt('lastSynced', now.millisecondsSinceEpoch);
+      if (!active()) return;
       state = SyncState(lastSynced: now, refused: refused);
     } on OfflineException {
-      state = SyncState(phase: SyncPhase.offline, lastSynced: state.lastSynced, refused: refused);
-    } on ApiException catch (e) {
-      if (e.loggedOut) await session.expired();
-      state = SyncState(phase: SyncPhase.failed, lastSynced: state.lastSynced, message: e.message, refused: refused);
-    } catch (e) {
+      if (!active()) return;
       state = SyncState(
-          phase: SyncPhase.failed, lastSynced: state.lastSynced, message: 'Could not sync: $e', refused: refused);
+        phase: SyncPhase.offline,
+        lastSynced: state.lastSynced,
+        refused: refused,
+      );
+    } on ApiException catch (e) {
+      if (!active()) return;
+      if (e.loggedOut) return session.expired();
+      state = SyncState(
+        phase: SyncPhase.failed,
+        lastSynced: state.lastSynced,
+        message: e.message,
+        refused: refused,
+      );
+    } catch (e) {
+      if (!active()) return;
+      state = SyncState(
+        phase: SyncPhase.failed,
+        lastSynced: state.lastSynced,
+        message: 'Could not sync: $e',
+        refused: refused,
+      );
     }
   }
 }
 
-final syncProvider = NotifierProvider<SyncController, SyncState>(SyncController.new);
+final syncProvider = NotifierProvider<SyncController, SyncState>(
+  SyncController.new,
+);
 
-final pendingProvider = StreamProvider<int>((ref) => ref.watch(dbProvider).watchPending());
+final pendingProvider = StreamProvider<int>(
+  (ref) => ref.watch(dbProvider).watchPending(),
+);
+final unmatchedProvider = StreamProvider<int>(
+  (ref) => ref.watch(dbProvider).watchUnmatched(),
+);

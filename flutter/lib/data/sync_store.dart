@@ -26,7 +26,9 @@ DateTime _date(Object? ms) => DateTime.fromMillisecondsSinceEpoch((ms as num).to
 
 extension SyncStore on AppDatabase {
   /// Everything waiting for the server.
-  Future<SentChanges> pendingChanges() async {
+  Future<SentChanges> pendingChanges() => transaction(_collectChanges);
+
+  Future<SentChanges> _collectChanges() async {
     final dirtyExams = await (select(exams)..where((e) => e.dirty)).get();
     final allExams = {for (final e in await select(exams).get()) e.id: e};
     final dirtyMarks = await (select(markEntries)
@@ -104,6 +106,13 @@ extension SyncStore on AppDatabase {
               .write(const MarkEntriesCompanion(dirty: Value(false)));
         }
         await (delete(pendingDeletes)..where((d) => d.id.isIn(sent.deleteIds))).go();
+        // A teacher may delete a row while a request is on the wire.
+        final pending = await select(pendingDeletes).get();
+        final deletedExams = {for (final d in pending) if (d.kind == 'exam') d.examRemoteId};
+        final deletedMarks = {
+          for (final d in pending)
+            if (d.kind == 'mark') '${d.examRemoteId}/${d.studentId}'
+        };
 
         // 2. Classes and students: the server's list is the truth.
         final classes = (snap['classes'] as List).cast<Map<String, dynamic>>();
@@ -151,6 +160,7 @@ extension SyncStore on AppDatabase {
         final serverExams = (snap['exams'] as List).cast<Map<String, dynamic>>();
         final serverIds = {for (final e in serverExams) e['id'] as String};
         for (final e in serverExams) {
+          if (deletedExams.contains(e['id'])) continue;
           final at = _date(e['updatedAt']);
           final mine = await (select(exams)..where((x) => x.remoteId.equals(e['id'] as String))).getSingleOrNull();
           final row = ExamsCompanion(
@@ -180,6 +190,7 @@ extension SyncStore on AppDatabase {
             '${m['examId']}/${m['studentId']}': m
         };
         for (final m in serverMarks.values) {
+          if (deletedMarks.contains('${m['examId']}/${m['studentId']}')) continue;
           final examId = localExams[m['examId']];
           if (examId == null) continue;
           final studentId = m['studentId'] as int;

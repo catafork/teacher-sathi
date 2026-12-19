@@ -198,8 +198,8 @@ class _EditMarkSheetState extends ConsumerState<EditMarkSheet> {
     final full = widget.exam.fullMarks;
     final v = double.tryParse(_marks.text.trim());
     if (_studentId == null) return setState(() => _error = 'Choose the student');
-    if (!absent && (v == null || !(v >= 0 && v <= full))) {
-      return setState(() => _error = 'Enter marks from 0 to ${formatMarks(full)}');
+    if (!absent && (v == null || !validMarks(v, full))) {
+      return setState(() => _error = 'Enter whole or half marks from 0 to ${formatMarks(full)}');
     }
     try {
       await ref.read(dbProvider).setMark(
@@ -250,7 +250,7 @@ class _EditMarkSheetState extends ConsumerState<EditMarkSheet> {
                   Text('Read on the sheet: ${e.readNote}',
                       style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                 if (e != null && e.toRead)
-                  Text('Waiting to be read by the school server (the phone is offline).',
+                  Text('Waiting for the school reader. You can confirm the marks here.',
                       style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                 if (pickStudent)
                   DropdownButtonFormField<int>(

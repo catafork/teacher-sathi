@@ -45,9 +45,11 @@ class CloudReader {
     Uint8List? roll,
     Uint8List? name,
     bool rethrowLogout = false,
+    void Function(String)? unavailable,
   }) async {
     final session = _ref.read(sessionProvider);
     if (!session.loggedIn) return null;
+    final token = session.token;
     try {
       final r = await session.api().read(
             classId: classId,
@@ -61,17 +63,23 @@ class CloudReader {
     } on OfflineException {
       return null;
     } on ApiException catch (e) {
-      if (e.loggedOut && rethrowLogout) rethrow;
+      if (e.loggedOut && token == session.token) {
+        if (rethrowLogout) rethrow;
+        await session.expired();
+      }
+      unavailable?.call(e.message);
       return null;
     }
   }
 
   /// Reads the sheets scanned while offline. Stops at the first one the
   /// server cannot read now, and tries again at the next sync.
-  Future<void> readWaiting() async {
+  Future<void> readWaiting(bool Function() active) async {
     final db = _ref.read(dbProvider);
     for (final e in await db.sheetsToRead()) {
+      if (!active()) return;
       final exam = await db.getExam(e.examId);
+      if (!active()) return;
       final page = e.page;
       if (page == null) {
         await db.applyReading(e.id,
@@ -86,7 +94,7 @@ class CloudReader {
           roll: e.rollCrop,
           name: e.nameCrop,
           rethrowLogout: true);
-      if (r == null) return;
+      if (r == null || !active()) return;
       await db.applyReading(e.id,
           studentId: r.studentId, obtained: r.obtained, flags: r.flags, readNote: r.note);
     }

@@ -191,8 +191,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> with WidgetsBindingObse
             _retryOnce();
             _hint = 'No answer sheet seen. Place it flat, cover up, in good light.';
           case ScanKind.offline:
-            _hint = 'No internet, so this sheet was not read. Connect, or do the answer sheet '
-                'setup once so the phone can read sheets without internet.';
+            _hint = outcome.readerUnavailable
+                ? 'The school reader is unavailable. Set up the answer sheet for this class and scan again.'
+                : 'Offline. Connect or set up the answer sheet for this class and scan again.';
           case ScanKind.sameSheet:
             _hint = 'Same sheet. Slide in the next one.';
           default:
@@ -251,12 +252,13 @@ class _ScanScreenState extends ConsumerState<ScanScreen> with WidgetsBindingObse
           ? [
               'Done: ${files.length} ${files.length == 1 ? 'photo' : 'photos'}',
               if (count[ScanKind.noSheet] case final n?) '$n not recognised',
-              if (count[ScanKind.offline] case final n?) '$n not read (no internet)',
+            if (count[ScanKind.offline] case final n?) '$n not read (set up the answer sheet)',
             ].join(', ')
           : [
             '${count[ScanKind.ok] ?? 0} saved',
             if (count[ScanKind.flagged] case final n?) '$n to check',
             if (count[ScanKind.duplicate] case final n?) '$n already scanned',
+            if (count[ScanKind.offline] case final n?) '$n not read (set up the answer sheet)',
             if (count[ScanKind.noSheet] case final n?) '$n not recognised',
           ].join(', '));
     } finally {

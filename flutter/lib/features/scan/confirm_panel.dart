@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/format.dart';
 import '../../core/theme.dart';
+import '../../data/database.dart';
 import '../../services/matcher.dart';
 import 'scan_controller.dart';
 
@@ -41,7 +42,7 @@ class ConfirmPanel extends StatelessWidget {
             'If the student is missing, ask the admin to add them; or tap Fix.'
       else if (!duplicate)
         ...o.flags.map(flagText),
-      if (o.byPhone) 'No internet: read by the phone, check carefully',
+      if (o.byPhone) 'Read by the phone. Check carefully.',
     ];
     final big = FilledButton.styleFrom(
       minimumSize: const Size.fromHeight(64),
@@ -140,7 +141,7 @@ class ConfirmPanel extends StatelessWidget {
                       ),
                       foregroundColor: WidgetStatePropertyAll(colour),
                     ),
-                    onPressed: busy || o.marks == null ? null : onCorrect,
+                    onPressed: busy || !o.complete ? null : onCorrect,
                     child: Text(
                       'Use ${o.marks == null ? '?' : formatMarks(o.marks!)}',
                     ),
@@ -224,7 +225,7 @@ class _FixSheetState extends State<FixSheet> {
 
   double? get _value {
     final v = double.tryParse(_marks.text.trim());
-    return v == null || v < 0 || v > widget.fullMarks ? null : v;
+    return v == null || !validMarks(v, widget.fullMarks) ? null : v;
   }
 
   @override
@@ -285,7 +286,7 @@ class _FixSheetState extends State<FixSheet> {
               labelText: 'Marks',
               suffixText: 'out of ${formatMarks(widget.fullMarks)}',
               errorText: marksTyped && v == null
-                  ? 'From 0 to ${formatMarks(widget.fullMarks)}'
+                  ? 'Use whole or half marks from 0 to ${formatMarks(widget.fullMarks)}'
                   : null,
             ),
             onChanged: (_) => setState(() {}),

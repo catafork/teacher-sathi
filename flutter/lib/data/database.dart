@@ -74,6 +74,21 @@ class Exams extends Table {
 
 enum MarkStatus { ok, flagged, edited, absent }
 
+/// Same whole and half marks as nextjs/lib/sync.ts.
+bool validMarks(double marks, double full) =>
+    marks.isFinite && marks >= 0 && marks <= full && marks * 2 == (marks * 2).roundToDouble();
+
+/// The dashboard accepts null for a flagged reading that needs a correction.
+double? checkedReading(double? marks, double full, Set<String> flags) {
+  if (marks == null) {
+    flags.add('unreadable');
+    return null;
+  }
+  if (validMarks(marks, full)) return marks;
+  flags.add(marks > full ? 'obtained>full' : 'low_confidence');
+  return null;
+}
+
 class MarkEntries extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get examId =>
@@ -225,6 +240,7 @@ class AppDatabase extends _$AppDatabase {
           remoteId: newId(), classId: classId, subject: subject, title: title, fullMarks: full));
   Future<void> deleteExam(int id) => transaction(() async {
         final e = await getExam(id);
+        await (delete(pendingDeletes)..where((d) => d.examRemoteId.equals(e.remoteId))).go();
         await into(pendingDeletes)
             .insert(PendingDeletesCompanion.insert(kind: 'exam', examRemoteId: e.remoteId));
         await (delete(exams)..where((x) => x.id.equals(id))).go();
@@ -304,7 +320,11 @@ class AppDatabase extends _$AppDatabase {
     String readNote = '',
   }) =>
       transaction(() async {
+        final exam = await getExam(examId);
+        flags = {...flags, if (studentId == null) 'unknown_student'};
+        obtained = checkedReading(obtained, exam.fullMarks, flags);
         if (studentId != null) {
+          await _cancelDeletion(exam.remoteId, studentId);
           final old = await (select(markEntries)
                 ..where((m) =>
                     m.examId.equals(examId) & m.studentId.equals(studentId)))
@@ -365,6 +385,9 @@ class AppDatabase extends _$AppDatabase {
         }
         var who = studentId ?? e.studentId;
         var why = {...flags};
+        final exam = await getExam(e.examId);
+        obtained = checkedReading(obtained, exam.fullMarks, why);
+        if (who == null) why.add('unknown_student');
         if (who != null && who != e.studentId) {
           final other = await (select(markEntries)
                 ..where((m) => m.examId.equals(e.examId) & m.studentId.equals(who!)))
@@ -377,10 +400,9 @@ class AppDatabase extends _$AppDatabase {
         }
         if (e.studentId != null && who != e.studentId) {
           // Marks may have gone to the server under the student first guessed.
-          final exam = await getExam(e.examId);
-          await into(pendingDeletes).insert(PendingDeletesCompanion.insert(
-              kind: 'mark', examRemoteId: exam.remoteId, studentId: Value(e.studentId)));
+          await _queueDeletion(exam.remoteId, e.studentId!);
         }
+        if (who != null) await _cancelDeletion(exam.remoteId, who);
         await (update(markEntries)..where((m) => m.id.equals(e.id))).write(done.copyWith(
           studentId: Value(who),
           obtained: Value(obtained),
@@ -401,6 +423,10 @@ class AppDatabase extends _$AppDatabase {
           required int studentId,
           double? obtained}) =>
       transaction(() async {
+        final exam = await getExam(examId);
+        if (obtained != null && !validMarks(obtained, exam.fullMarks)) {
+          throw StateError('Use whole or half marks within the exam total');
+        }
         final existing = await (select(markEntries)
               ..where((m) =>
                   m.examId.equals(examId) & m.studentId.equals(studentId)))
@@ -408,12 +434,23 @@ class AppDatabase extends _$AppDatabase {
         if (existing != null && existing.id != entryId) {
           throw StateError('This student already has marks');
         }
+        if (entryId != null) {
+          final old = await (select(markEntries)..where((m) =>
+              m.id.equals(entryId) & m.examId.equals(examId))).getSingleOrNull();
+          if (old == null) throw StateError('This sheet is no longer available');
+          if (old.studentId != null && old.studentId != studentId) {
+            await _queueDeletion(exam.remoteId, old.studentId!);
+          }
+        }
+        await _cancelDeletion(exam.remoteId, studentId);
         final values = MarkEntriesCompanion(
           examId: Value(examId),
           studentId: Value(studentId),
           obtained: Value(obtained),
           confidence: const Value(1),
           flags: const Value(''),
+          toRead: const Value(false),
+          page: const Value(null),
           status: Value(obtained == null ? MarkStatus.absent : MarkStatus.edited),
           updatedAt: Value(DateTime.now()),
           dirty: const Value(true),
@@ -426,13 +463,22 @@ class AppDatabase extends _$AppDatabase {
         }
       });
 
+  Future<void> _cancelDeletion(String remoteId, int studentId) =>
+      (delete(pendingDeletes)..where((d) => d.kind.equals('mark') &
+          d.examRemoteId.equals(remoteId) & d.studentId.equals(studentId))).go();
+
+  Future<void> _queueDeletion(String remoteId, int studentId) async {
+    await _cancelDeletion(remoteId, studentId);
+    await into(pendingDeletes).insert(PendingDeletesCompanion.insert(
+        kind: 'mark', examRemoteId: remoteId, studentId: Value(studentId), at: Value(DateTime.now())));
+  }
+
   Future<void> deleteMark(int id) => transaction(() async {
         final m = await (select(markEntries)..where((x) => x.id.equals(id))).getSingleOrNull();
         if (m == null) return;
         if (m.studentId != null) {
           final e = await getExam(m.examId);
-          await into(pendingDeletes).insert(PendingDeletesCompanion.insert(
-              kind: 'mark', examRemoteId: e.remoteId, studentId: Value(m.studentId)));
+          await _queueDeletion(e.remoteId, m.studentId!);
         }
         await (delete(markEntries)..where((x) => x.id.equals(id))).go();
       });
@@ -460,6 +506,11 @@ class AppDatabase extends _$AppDatabase {
   }
 
   // ---------------------------------------------------------------- sync
+  /// Local sheets that cannot be included in the server's marks list yet.
+  Stream<int> watchUnmatched() => customSelect(
+      'SELECT COUNT(*) AS n FROM mark_entries WHERE student_id IS NULL',
+      readsFrom: {markEntries}).watchSingle().map((r) => r.read<int>('n'));
+
   /// How many changes are waiting for the server.
   Stream<int> watchPending() => customSelect('''
       SELECT (SELECT COUNT(*) FROM mark_entries WHERE dirty AND student_id IS NOT NULL)

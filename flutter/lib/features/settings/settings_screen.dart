@@ -7,7 +7,6 @@ import '../../core/settings.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../services/feedback_service.dart';
-import '../../services/sync_service.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -81,9 +80,9 @@ class SettingsScreen extends ConsumerWidget {
         const ListTile(
           leading: Icon(Icons.lock_outline, color: Tone.ok),
           title: Text('Where the marks and photos go'),
-          subtitle: Text('Marks go only to your school\'s server. To read a sheet, its photo is '
-              'sent to the school\'s server, which has it read by an AI service (Google Gemini) '
-              'and does not keep it. Without internet, the phone reads it alone.'),
+          subtitle: Text('The app sends marks and sheet photos to your school’s server. '
+              'The school can use Gemini or Claude to read photos. Offline scans may be '
+              'sent for reading when the phone reconnects. The school stores the class template.'),
         ),
       ]),
     );
@@ -109,21 +108,19 @@ class _Account extends ConsumerWidget {
           icon: const Icon(Icons.logout),
           label: const Text('Log out'),
           onPressed: () async {
-            final pending = await ref.read(dbProvider).watchPending().first;
+            final db = ref.read(dbProvider);
+            final pending = await db.watchPending().first;
+            final unmatched = await db.watchUnmatched().first;
             if (!context.mounted) return;
             final ok = await confirm(context,
                 title: 'Log out?',
-                body: pending > 0
-                    ? '$pending ${pending == 1 ? 'change has' : 'changes have'} not reached the school yet and '
-                        'will be lost. Connect to the internet and wait for "Everything sent" first.'
+                body: pending + unmatched > 0
+                    ? 'Logging out will discard $pending unsynced changes and $unmatched unmatched sheets. '
+                        'Resolve unmatched sheets in Review and sync before logging out to keep them.'
                     : 'Your classes are removed from this phone. Log in again any time to get them back.',
                 action: 'Log out');
-            if (!ok) return;
-            await ref.read(sessionProvider).api().logout().catchError((_) {});
-            await ref.read(dbProvider).wipe();
-            await ref.read(prefsProvider).remove('lastSynced');
-            await session.loggedOut();
-            ref.invalidate(syncProvider);
+            if (!ok || !context.mounted) return;
+            await session.loggedOut(clearLocalData: db.wipe);
           },
         ),
       ),

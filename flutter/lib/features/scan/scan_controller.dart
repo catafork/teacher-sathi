@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/format.dart';
+import '../../core/session.dart';
 import '../../core/settings.dart';
 import '../../data/database.dart';
 import '../../services/cloud_reader.dart';
@@ -28,6 +29,7 @@ class ScanOutcome {
     this.earlier,
     this.written = '',
     this.byPhone = false,
+    this.readerUnavailable = false,
   });
   final ScanKind kind;
   final StudentRef? student;
@@ -42,6 +44,7 @@ class ScanOutcome {
 
   /// Read by the phone alone (no connection): less sure than the server.
   final bool byPhone;
+  final bool readerUnavailable;
 
   /// The name and roll as written on the sheet: "Dipak Kumar Pasman · PUR080BEL015".
   final String written;
@@ -49,7 +52,8 @@ class ScanOutcome {
   /// A student was written on the sheet, but nobody in this class fits.
   bool get notInClass => student == null && written.isNotEmpty;
 
-  bool get complete => student != null && marks != null;
+  bool get complete => student != null && marks != null &&
+      validMarks(marks!, fullMarks ?? 1000);
 
   String get _marks {
     if (marks == null) return 'marks not readable';
@@ -74,7 +78,9 @@ class ScanOutcome {
         earlier == null || earlier == marks
             ? '$who, already scanned'
             : '$who, already scanned with ${formatMarks(earlier!)}. This sheet says $_marks',
-      ScanKind.offline => 'No internet. This sheet was not read',
+      ScanKind.offline => readerUnavailable
+          ? 'Automatic reading unavailable. This sheet was not saved'
+          : 'No internet. This sheet was not read',
       ScanKind.sameSheet || ScanKind.noSheet => '',
     };
   }
@@ -93,6 +99,8 @@ class SheetScanner {
   (int?, double?)? _previous; // student and marks of the last sheet
 
   Future<ScanOutcome> scan(Uint8List photo, {bool announce = true}) async {
+    final session = _ref.read(sessionProvider);
+    final token = session.token;
     final db = _ref.read(dbProvider);
     final exam = await db.getExam(examId);
     final template = await db.getTemplate(exam.classId);
@@ -103,10 +111,13 @@ class SheetScanner {
 
     // Both at once: the server reads while the phone lines the sheet up.
     final whole = await prepareReference(photo);
+    if (token == null || session.token != token) return const ScanOutcome(ScanKind.noSheet);
+    var readerUnavailable = false;
     final (cloud, reading) = await (
       _ref
           .read(cloudReaderProvider)
-          .read(classId: exam.classId, fullMarks: exam.fullMarks, page: whole),
+          .read(classId: exam.classId, fullMarks: exam.fullMarks, page: whole,
+              unavailable: (_) => readerUnavailable = true),
       template == null
           ? Future<SheetReading?>.value(null)
           : readSheet(
@@ -149,6 +160,7 @@ class SheetScanner {
     } else {
       final outcome = ScanOutcome(
         template == null ? ScanKind.offline : ScanKind.noSheet,
+        readerUnavailable: readerUnavailable,
       );
       if (announce && outcome.kind == ScanKind.offline) {
         _ref.read(feedbackProvider).announce(Beep.check, outcome.speech);
@@ -156,6 +168,9 @@ class SheetScanner {
       return outcome;
     }
 
+    if (session.token != token) return const ScanOutcome(ScanKind.noSheet);
+    if (student == null) flags.add('unknown_student');
+    checkedReading(obtained, exam.fullMarks, flags);
     final saved = await db.saveScanEntry(
       examId: examId,
       studentId: student?.id,
@@ -211,7 +226,7 @@ class SheetScanner {
     final db = _ref.read(dbProvider);
     final who = student ?? o.student;
     final m = marks ?? o.marks;
-    if (who == null || m == null) {
+    if (who == null || m == null || !validMarks(m, o.fullMarks ?? 1000)) {
       throw StateError('Choose the student and type the marks');
     }
     // A duplicate's row belongs to the student first scanned; a sheet that is

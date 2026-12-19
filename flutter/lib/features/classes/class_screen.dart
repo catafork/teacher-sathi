@@ -163,7 +163,8 @@ class _NewExamSheetState extends ConsumerState<_NewExamSheet> {
               autofocus: true,
               textCapitalization: TextCapitalization.words,
               decoration: const InputDecoration(labelText: 'Exam', hintText: 'First Terminal'),
-              validator: (v) => v!.trim().isEmpty ? 'Type the exam\'s name' : null),
+              validator: (v) => v!.trim().isEmpty ? 'Type the exam\'s name'
+                  : v.trim().length > 100 ? 'Use at most 100 characters' : null),
           TextFormField(
               controller: _full,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -171,8 +172,8 @@ class _NewExamSheetState extends ConsumerState<_NewExamSheet> {
                   labelText: 'Full marks', hintText: '20', helperText: 'The number written under the line, like the 20 in 15/20'),
               validator: (v) {
                 final n = double.tryParse(v!.trim());
-                return n == null || n <= 0 || n > 999 || n * 2 != (n * 2).roundToDouble()
-                    ? 'Type the full marks, for example 20 or 100'
+                return n == null || n <= 0 || !validMarks(n, 1000)
+                    ? 'Use whole or half marks from 0.5 to 1000'
                     : null;
               }),
         ]);

@@ -115,6 +115,7 @@ class SyncBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(syncProvider);
     final pending = ref.watch(pendingProvider).value ?? 0;
+    final unmatched = ref.watch(unmatchedProvider).value ?? 0;
     String when(DateTime? t) {
       if (t == null) return 'not yet';
       final d = DateTime.now().difference(t);
@@ -136,6 +137,9 @@ class SyncBanner extends ConsumerWidget {
         ),
       SyncPhase.failed => (Icons.error_outline, Tone.flag, s.message ?? 'Could not reach the school.'),
       SyncPhase.idle when pending > 0 => (Icons.cloud_upload_outlined, Tone.amber, '$waiting waiting to send.'),
+      SyncPhase.idle when unmatched > 0 => (Icons.fact_check_outlined, Tone.amber,
+          '$unmatched unmatched sheets on this phone. Choose students in Review before syncing.'),
+      SyncPhase.idle when s.refused.isNotEmpty => (Icons.error_outline, Tone.flag, 'The school declined some changes.'),
       SyncPhase.idle => (Icons.cloud_done_outlined, Tone.ok, 'Everything sent to the school (${when(s.lastSynced)}).'),
     };
     return Material(

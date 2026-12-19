@@ -48,7 +48,7 @@ flutter:
     - assets/sounds/
 
 # OpenCV is compiled from source for Android by this hook.
-# tool/test.ps1 sets skip_build while unit tests run on the PC.
+# tool/test.sh skips the native build in a temporary host-test copy.
 hooks:
   user_defines:
     dartcv4:
