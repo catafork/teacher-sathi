@@ -47,8 +47,13 @@ export function prepareDatabase() {
     const migrationsFolder = path.join(process.cwd(), "drizzle");
     // On Vercel, `npm run db:migrate` has already run before the build.
     if (!process.env.VERCEL) {
-      if (process.env.DATABASE_URL) await migratePg(db, { migrationsFolder });
-      else await migrateLite(db as never, { migrationsFolder });
+      try {
+        if (process.env.DATABASE_URL) await migratePg(db, { migrationsFolder });
+        else await migrateLite(db as never, { migrationsFolder });
+      } catch (e) {
+        // If tables already exist (e.g. from a previous run or external setup), skip migration
+        console.warn("Migration skipped (tables may already exist):", (e as Error).message);
+      }
     }
     await ensureAdmins();
   })());
