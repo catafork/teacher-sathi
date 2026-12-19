@@ -134,9 +134,19 @@ cv.Mat extractInk(cv.Mat bgr, {bool circle = true}) {
     if (strong[i] > 0) keep[l.labels[i]] = true;
   }
   keep[0] = false;
+  // Set fraction bars aside during both line removal and gap closing.
+  // Otherwise they can disappear or get joined to the number below.
+  final bars = circle ? fractionBars(l.stats, keep, w, h) : const <int>{};
+  final barPixels = <int>[];
   final px = Uint8List(d.length);
   for (var i = 0; i < d.length; i++) {
-    px[i] = keep[l.labels[i]] ? 255 : 0;
+    final label = l.labels[i];
+    if (!keep[label]) continue;
+    if (bars.contains(label)) {
+      barPixels.add(i);
+    } else {
+      px[i] = 255;
+    }
   }
   final ink = _matOf(px, h, w);
 
@@ -159,7 +169,44 @@ cv.Mat extractInk(cv.Mat bgr, {bool circle = true}) {
   _eraseThinRuns(px, _bytes(lines), h, w);
   final closed =
       cv.morphologyEx(_matOf(px, h, w), cv.MORPH_CLOSE, _ones(5, 3));
+  if (barPixels.isNotEmpty) {
+    final pixels = closed.data;
+    for (final i in barPixels) {
+      pixels[i] = 255;
+    }
+  }
   return circle ? _removeCircle(closed) : closed;
+}
+
+/// Indices in OpenCV's connected-component stats (x, y, width, height, area).
+/// A printed rule usually crosses the crop. A marks bar ends inside it and
+/// separates two nearby rows of digit-sized ink in the same columns.
+Set<int> fractionBars(
+    List<List<int>> stats, List<bool> keep, int width, int height) {
+  final bars = <int>{};
+  for (var i = 1; i < stats.length; i++) {
+    if (!keep[i]) continue;
+    final [x, y, w, h, _] = stats[i];
+    if (x == 0 || x + w >= width || w < width ~/ 5 || w <= 2.5 * h) continue;
+    var above = false, below = false;
+    for (var j = 1; j < stats.length; j++) {
+      if (j == i || !keep[j]) continue;
+      final [dx, dy, dw, dh, _] = stats[j];
+      final center = dx + dw / 2;
+      if (center < x || center > x + w ||
+          dh < height * 0.08 || dh > w || dw > 1.6 * dh) {
+        continue;
+      }
+      final topGap = y - (dy + dh), bottomGap = dy - (y + h);
+      if (topGap >= 0 && topGap < dh) above = true;
+      if (bottomGap >= 0 && bottomGap < dh) below = true;
+      if (above && below) {
+        bars.add(i);
+        break;
+      }
+    }
+  }
+  return bars;
 }
 
 /// Paints over the table where it shows past the edge of the paper. Being the
