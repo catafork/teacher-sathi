@@ -1,27 +1,42 @@
 {
-  "name": "nextjs",
+  "name": "teacher-sathi-dashboard",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test lib/marks.test.ts lib/register.test.ts lib/sync.test.ts lib/reading.test.ts lib/register-reading.test.ts",
+    "read:eval": "node scripts/read-eval.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.mjs",
+    "vercel-build": "npm run db:migrate && next build"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "@google/genai": "^3.11.1",
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
+    "better-auth": "^1.7.30",
+    "drizzle-orm": "^0.45.4",
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "read-excel-file": "^9.3.28"
+    "read-excel-file": "^9.3.28",
+    "resend": "^6.48.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

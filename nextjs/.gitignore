@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local database (PGlite)
+/.data
+.neon
+
+# The phone app, copied here before deploying so /download can serve it (too big for git).
+/public/download/*.apk

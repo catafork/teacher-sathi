@@ -1,0 +1,9 @@
+# Never upload secrets or local data when deploying from this computer.
+.env*
+!.env.example
+.data
+.neon
+.next
+node_modules
+*.pem
+*.tsbuildinfo
