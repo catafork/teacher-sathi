@@ -94,7 +94,7 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({'token': 'local-only'});
     final session = await Session.load(prefs);
     addTearDown(session.dispose);
-    expect(session.serverUrl, 'https://teacher-sathi.vercel.app');
+    expect(session.serverUrl, 'https://teachersathi.xyz');
     expect(session.loggedIn, isFalse);
     expect(session.changesOwner(session.email), isTrue);
     expect(session.dataServer, 'http://127.0.0.1:3000');

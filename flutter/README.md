@@ -74,7 +74,7 @@ flutter run
 
 ### 3. Connect to the Server
 
-New installs connect to [the hosted dashboard](https://teacher-sathi.vercel.app) by default.
+New installs connect to [the hosted dashboard](https://teachersathi.xyz) by default.
 To use a local backend or a different school, select **School server** on the
 login screen. An address saved on the phone takes precedence over the build default.
 
@@ -82,7 +82,7 @@ login screen. An address saved on the phone takes precedence over the build defa
 |---|---|
 | Android emulator | `http://10.0.2.2:3000` |
 | Physical Android device over USB | `http://127.0.0.1:3000` |
-| Hosted dashboard (default) | `https://teacher-sathi.vercel.app` |
+| Hosted dashboard (default) | `https://teachersathi.xyz` |
 
 For USB-connected devices, enable port forwarding.
 

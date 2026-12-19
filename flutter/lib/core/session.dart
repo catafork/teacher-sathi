@@ -9,7 +9,7 @@ import '../services/api.dart';
 /// A saved school takes precedence over the build's dashboard address.
 const defaultServerUrl = String.fromEnvironment(
   'SERVER_URL',
-  defaultValue: 'https://teacher-sathi.vercel.app',
+  defaultValue: 'https://teachersathi.xyz',
 );
 
 String? dashboardUrl(String input) {
