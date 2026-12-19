@@ -1,0 +1,677 @@
+[
+  {
+    "image": "IMG_1158-1",
+    "gt": {
+      "marks": 80,
+      "name": "Nira Kri. Yadav",
+      "class": 8,
+      "roll": 1,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1159-1",
+    "gt": {
+      "marks": 82,
+      "name": "Aluno Blon",
+      "class": 8,
+      "roll": 2,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1161-1",
+    "gt": {
+      "marks": 79,
+      "name": "Dipen Pache Magar",
+      "class": 8,
+      "roll": 3,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1162-1",
+    "gt": {
+      "marks": 75,
+      "name": "Sumit Pache Magar",
+      "class": 8,
+      "roll": 4,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1163-1",
+    "gt": {
+      "marks": 79,
+      "name": "Dhanraj Magar",
+      "class": 8,
+      "roll": 5,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1164",
+    "gt": {
+      "marks": 76,
+      "name": "Siddant Gadaili",
+      "class": 8,
+      "roll": 6,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1165-1",
+    "gt": {
+      "marks": 75,
+      "name": "Govin Mahato",
+      "class": 8,
+      "roll": 7,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1166",
+    "gt": {
+      "marks": 70,
+      "name": "Arun Shah",
+      "class": 8,
+      "roll": 8,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1167",
+    "gt": {
+      "marks": 55,
+      "name": "Bimlesh Mahar",
+      "class": 8,
+      "roll": 9,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1168",
+    "gt": {
+      "marks": 39,
+      "name": "Priyanka Kri Mahat",
+      "class": 8,
+      "roll": 10,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1169",
+    "gt": {
+      "marks": 47,
+      "name": "Nitu Ghising",
+      "class": 8,
+      "roll": 11,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1170",
+    "gt": {
+      "marks": 49,
+      "name": "Rohit Kr Mahato",
+      "class": 8,
+      "roll": 12,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1171",
+    "gt": {
+      "marks": 79,
+      "name": "Arun Ram",
+      "class": 8,
+      "roll": 13,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1172",
+    "gt": {
+      "marks": 35,
+      "name": "Riya Dhungana",
+      "class": 8,
+      "roll": 14,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1173",
+    "gt": {
+      "marks": 84,
+      "name": "Salina Kri. Magar",
+      "class": 8,
+      "roll": 15,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1174",
+    "gt": {
+      "marks": 59,
+      "name": "Nishu Burja",
+      "class": 8,
+      "roll": 16,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1175",
+    "gt": {
+      "marks": 55,
+      "name": "Bibek Kr. Pandit",
+      "class": 8,
+      "roll": 17,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1176",
+    "gt": {
+      "marks": 95,
+      "name": "Himesh Kr. Mahato",
+      "class": 8,
+      "roll": 18,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1177",
+    "gt": {
+      "marks": 85,
+      "name": "Renu Yadav",
+      "class": 8,
+      "roll": 19,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1178",
+    "gt": {
+      "marks": 97,
+      "name": "Ranjit Rana Magar",
+      "class": 8,
+      "roll": 20,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1179",
+    "gt": {
+      "marks": 59,
+      "name": "Puj Kri Yadan",
+      "class": 8,
+      "roll": 21,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1180",
+    "gt": {
+      "marks": 96,
+      "name": "Ranjit Khatri",
+      "class": 8,
+      "roll": 22,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1181",
+    "gt": {
+      "marks": 67,
+      "name": "Papu Mahato",
+      "class": 8,
+      "roll": 23,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1182",
+    "gt": {
+      "marks": 79,
+      "name": "Ritik Kr. Yadan",
+      "class": 8,
+      "roll": 24,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1183",
+    "gt": {
+      "marks": 66,
+      "name": "Smriti Kusuwar",
+      "class": 8,
+      "roll": 25,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1184",
+    "gt": {
+      "marks": 83,
+      "name": "Shristi Panero",
+      "class": 8,
+      "roll": 26,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  },
+  {
+    "image": "IMG_1185",
+    "gt": {
+      "marks": 87,
+      "name": "Urmila Kri. Devkota",
+      "class": 8,
+      "roll": 27,
+      "subject": "Social Studies",
+      "date": "2083-09-04"
+    },
+    "pred": {
+      "marks": "",
+      "name": null,
+      "class": null,
+      "roll": null,
+      "subject": null,
+      "date": ""
+    },
+    "marks": "MISS",
+    "name": "MISS",
+    "class": "MISS",
+    "roll": "MISS",
+    "subject": "MISS",
+    "date": "MISS"
+  }
+]
