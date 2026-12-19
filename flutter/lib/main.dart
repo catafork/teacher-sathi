@@ -8,13 +8,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/session.dart';
 import 'core/theme.dart';
 import 'features/guide/guide_screen.dart';
-import 'core/widgets.dart';
 
 import 'package:drift/native.dart';
 
 import 'core/settings.dart';
 import 'data/database.dart';
 import 'data/sync_store.dart';
+import 'features/classes/home_screen.dart';
+import 'features/classes/class_screen.dart';
+import 'features/classes/exam_screen.dart';
+import 'features/register/register_screen.dart';
 
 Future<AppDatabase> previewDatabase() async {
   final db = AppDatabase(NativeDatabase.memory());
@@ -44,31 +47,50 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final session = Session(prefs, const FlutterSecureStorage(), null);
   final db = await previewDatabase();
-  final roster = await db.getStudents(1);
+  int id(GoRouterState s) => int.parse(s.pathParameters['id']!);
   final router = GoRouter(
     routes: [
       GoRoute(path: '/guide', builder: (_, _) => const GuideScreen()),
+      GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
       GoRoute(
-        path: '/',
-        builder: (context, _) => Scaffold(
-          appBar: AppBar(title: const Text('Teacher Sathi')),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              ActionCard(
-                icon: Icons.help_outline,
-                title: 'How the app works',
-                detail: 'Open the four-step guide',
-                onTap: () => context.push('/guide'),
-              ),
-              const ListTile(title: Text('Grade 6 A')),
-              for (final student in roster)
-                ListTile(
-                  leading: Text(student.rollLabel),
-                  title: Text(student.name),
-                ),
-            ],
-          ),
+        path: '/settings',
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('Settings opens in step 12')),
+        ),
+      ),
+      GoRoute(path: '/class/:id', builder: (_, s) => ClassScreen(id(s))),
+      GoRoute(
+        path: '/class/:id/register',
+        builder: (_, s) => RegisterScreen(id(s)),
+      ),
+      GoRoute(path: '/exam/:id', builder: (_, s) => ExamScreen(id(s))),
+      GoRoute(
+        path: '/class/:id/template',
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('Template opens in step 8')),
+        ),
+      ),
+      GoRoute(
+        path: '/exam/:id/scan',
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('Scan opens in step 9')),
+        ),
+      ),
+      GoRoute(
+        path: '/exam/:id/review',
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('Review opens in step 10')),
+        ),
+      ),
+      GoRoute(
+        path: '/exam/:id/export',
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('Export opens in step 11')),
         ),
       ),
     ],

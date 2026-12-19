@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:teacher_sathi/core/theme.dart';
@@ -11,6 +9,10 @@ import 'package:teacher_sathi/data/sync_store.dart';
 import 'package:teacher_sathi/services/decode.dart';
 import 'package:teacher_sathi/services/matcher.dart';
 import 'package:teacher_sathi/services/stillness.dart';
+import 'package:flutter/services.dart';
+import 'package:teacher_sathi/services/sheet_reader.dart';
+import 'package:teacher_sathi/services/cloud_reader.dart';
+import 'package:teacher_sathi/features/classes/home_screen.dart';
 
 void main() {
   testWidgets('The introduction starts on the first page', (tester) async {
@@ -78,5 +80,36 @@ void main() {
     final detector = StillnessDetector();
     final events = List.generate(9, (_) => detector.add(Uint8List(4)));
     expect(events.where((e) => e == StillnessEvent.capture).length, 1);
+  });
+
+  test('Template coordinates and model asset', () async {
+    const box = FracBox(.1, .2, .45, .6);
+    expect(FracBox.parse(box.toString()).right, .45);
+    expect(
+      (await rootBundle.load('assets/models/digits_int8.tflite')).lengthInBytes,
+      85768,
+    );
+  });
+
+  test('Server results retain handwritten roll and name for review', () {
+    final r = CloudReading.fromJson({
+      'studentId': 101,
+      'obtained': 17,
+      'nameWritten': 'Mira Rai',
+      'rollWritten': '012',
+      'flags': ['low_confidence'],
+    });
+    expect(r.note, 'Mira Rai · 012');
+    expect(r.obtained, 17);
+    expect(r.flags, contains('low_confidence'));
+  });
+
+  test('Class title and exam progress use the synced roster', () async {
+    final db = await previewDatabase();
+    addTearDown(db.close);
+    expect(classTitle((await db.getClass(1))!), 'Grade 6 A');
+    final progress = (await db.watchExams(1).first).single;
+    expect(progress.students, 2);
+    expect(progress.done, 0);
   });
 }
