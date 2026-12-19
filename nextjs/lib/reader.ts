@@ -165,7 +165,7 @@ async function askLocal(endpoint: string, images: Buffer[], extra: Record<string
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ images: images.map((b) => b.toString("base64")), ...extra }),
-      signal: AbortSignal.timeout(endpoint === "/register" ? 110_000 : 60_000),
+      signal: AbortSignal.timeout(endpoint === "/register" ? 110_000 : 120_000),
     });
     if (!res.ok) throw busy();
     return await res.json();

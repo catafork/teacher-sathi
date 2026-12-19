@@ -6,7 +6,7 @@ import { readCover, ReaderUnavailable } from "@/lib/reader";
 import type { Images } from "@/lib/reading";
 
 /** Claude can take a while on a hard sheet. */
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const jpeg = (v: unknown): Buffer | undefined | null => {
   if (v === undefined || v === null) return undefined;

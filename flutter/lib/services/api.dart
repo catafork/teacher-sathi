@@ -181,7 +181,7 @@ class Api {
         }),
       ),
       // the server may read twice and retry when busy
-      timeout: const Duration(seconds: 60),
+      timeout: const Duration(seconds: 120),
     ),
   );
 
