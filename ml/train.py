@@ -2,6 +2,7 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
+import joblib
 
 
 def main():
@@ -14,6 +15,9 @@ def main():
     # Train model
     model = RandomForestClassifier(n_estimators=100, random_state=42)
     model.fit(X_train, y_train)
+
+    # Save trained model
+    joblib.dump(model, "model.pkl")
 
     # Evaluate
     predictions = model.predict(X_test)
