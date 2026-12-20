@@ -9,6 +9,7 @@ const links = [
   { href: "/classes", label: "Classes" },
   { href: "/teachers", label: "Teachers" },
   { href: "/results", label: "Results" },
+  { href: "/marksheets", label: "Marksheets" },
 ];
 
 export function Nav() {
